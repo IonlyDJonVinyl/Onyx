@@ -1,0 +1,140 @@
+# Builds from the PRIVATE repo IonlyDJonVinyl/Onyx-source. Only finished plug-ins leave this workflow.
+# Read AGENTS.md before changing anything here. Never add push or pull_request triggers.
+name: Build
+
+# Runs for a version tag, or by hand. A tag also gets a release with both downloads.
+# Onyx looks at the latest release for updates, so the file names, the .sha256 files
+# and the layout of the zips have to stay as they are. Versions up to 2.1.1 look for the
+# plug-in's former name, Onyx.vst3; the "Onyx-v" zips are the same build for them.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit in the private source repo to build"
+        required: true
+        default: main
+      publish:
+        description: "Publish a public release v<version> with the downloads (only after the owner said yes)"
+        type: boolean
+        default: false
+      notes:
+        description: "Release notes (only used when publish is on)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows-x64, os: windows-latest, archs: "" }
+          - { name: macOS-Universal, os: macos-latest, archs: "arm64;x86_64" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get private source
+        uses: actions/checkout@v4
+        with:
+          repository: IonlyDJonVinyl/Onyx-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+      - name: No source lines in public compiler messages
+        shell: bash
+        run: if [ "$RUNNER_OS" = macOS ]; then echo "CXXFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; echo "CFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v7
+        with:
+          repository: juce-framework/JUCE
+          ref: 29396c22c93392d6738e021b83196283d6e4d850 # 8.0.12
+          path: JUCE
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release "-DONYX_JUCE_PATH=$PWD/JUCE" "-DCMAKE_OSX_ARCHITECTURES=${{ matrix.archs }}" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - name: Build
+        run: |
+          targets="OnyxPlugin_VST3 OnyxPlugin_Standalone onyx_core_tests onyx_plugin_state_tests onyx_patch_controller_tests onyx_vst3_host_smoke onyx_vst3_editor_stress"
+          if [ "$RUNNER_OS" = macOS ]; then targets="$targets OnyxPlugin_AU"; fi
+          if [ "$RUNNER_OS" = macOS ]; then keep="-- -k"; fi # shows every error at once
+          if [ "$RUNNER_OS" = Windows ]; then bash tools/build-profiled.sh build $targets; exit; fi
+          cmake --build build --config Release --parallel 4 --target $targets ${keep:-}
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure --timeout 600
+      - name: Pack
+        run: |
+          version=$(sed -n 's/^project(Onyx VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          zip="PEPPY-Onyx-v$version-${{ matrix.name }}.zip"
+          earlier="Onyx-v$version-${{ matrix.name }}.zip"
+          built=build/OnyxPlugin_artefacts/Release
+          mkdir package former
+          cp -R "$built/VST3/PEPPY Onyx.vst3" package/
+          cp plugin/assets/fonts/OFL.txt package/OFL-Manrope.txt
+          if [ "$RUNNER_OS" = macOS ]; then
+            cp -R "$built/AU/PEPPY Onyx.component" "$built/Standalone/PEPPY Onyx.app" package/
+            cp docs/INSTALL-MAC.txt package/
+            for item in package/PEPPY\ Onyx.*; do
+              codesign --force --deep --sign - "$item"
+              codesign --verify --deep --strict "$item"
+              lipo "$item/Contents/MacOS/PEPPY Onyx" -verify_arch arm64 x86_64
+              ditto "$item" "former/Onyx.${item##*.}"
+              codesign --verify --deep --strict "former/Onyx.${item##*.}"
+            done
+            ditto -c -k package "$zip"
+            ditto -c -k former "$earlier"
+            for file in "$zip" "$earlier"; do shasum -a 256 "$file" > "$file.sha256"; done
+          else
+            inside="PEPPY Onyx.vst3/Contents/x86_64-win"
+            test -f "package/$inside/OnyxUpdate.exe"
+            cp "$built/Standalone/PEPPY Onyx.exe" docs/INSTALL-WINDOWS.txt package/
+            cp -R "package/PEPPY Onyx.vst3" former/Onyx.vst3
+            mv "former/Onyx.vst3/Contents/x86_64-win/PEPPY Onyx.vst3" former/Onyx.vst3/Contents/x86_64-win/Onyx.vst3
+            (cd package && 7z a "../$zip" .)
+            (cd former && 7z a "../$earlier" .)
+            for file in "$zip" "$earlier"; do sha256sum "$file" | tr -d '*' > "$file.sha256"; done
+          fi
+          cat *.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Onyx-${{ matrix.name }}
+          path: |
+            PEPPY-Onyx-v*
+            Onyx-v*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: ${{ inputs.publish }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Get private source
+        uses: actions/checkout@v4
+        with:
+          repository: IonlyDJonVinyl/Onyx-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+      - name: No source lines in public compiler messages
+        shell: bash
+        run: if [ "$RUNNER_OS" = macOS ]; then echo "CXXFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; echo "CFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; fi
+      - name: Release both downloads together
+        run: |
+          gh run download "$GITHUB_RUN_ID" --dir files
+          TAG="v$(ls files/*/PEPPY-Onyx-v*-Windows-x64.zip | sed -n 's#.*/PEPPY-Onyx-v\(.*\)-Windows-x64\.zip$#\1#p')"
+          test "$TAG" != v
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Release $TAG already exists. Raise the version first."; exit 1; fi
+          test "$(ls files/*/*.zip | wc -l)" = 4
+          gh release create "$TAG" --target main --title "Onyx $TAG" --notes-file docs/RELEASE_NOTES.md --draft files/*/PEPPY-Onyx-v*
+          # Only for the updaters of 2.1.1 and before.
+          gh release upload "$TAG" files/*/Onyx-v*
+          gh release edit "$TAG" --draft=false --latest

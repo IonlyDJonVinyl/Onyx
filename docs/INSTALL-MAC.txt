@@ -1,0 +1,18 @@
+ONYX FOR MAC (Apple chips and Intel, macOS 11 or later)
+
+1. Close your DAW.
+2. Copy PEPPY Onyx.vst3 to       /Library/Audio/Plug-Ins/VST3
+   Copy PEPPY Onyx.component to  /Library/Audio/Plug-Ins/Components   (Logic, GarageBand)
+   In Finder: Go > Go to Folder, and paste the path.
+3. Apple has not checked this test version, so macOS blocks it at first.
+   Open Terminal, paste these lines and press Return after each:
+
+   sudo xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/PEPPY Onyx.vst3"
+   sudo xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/Components/PEPPY Onyx.component"
+
+4. Is there still an Onyx.vst3 or Onyx.component from an earlier version? Delete it.
+5. Open your DAW and let it scan for plugins.
+
+PEPPY Onyx.app is Onyx without a DAW.
+
+Onyx looks for a new version when you open it and can install it for you.
