@@ -35,10 +35,15 @@ take apart.
 - Echoes, pre-delays and sweeps that follow the tempo of your song
 - Chorus, flanger, phaser, hyper, dimension and a frequency shifter
 - Splitters to treat lows, mids and highs, or middle and sides, apart
+- A mixer with volume, pan, mute and solo for up to six sounds
 
 **Working with it**
 - 55 sounds to start from: basses, drums, leads, keys, plucks, pads and effects
 - Any order, any number: put two filters after the reverb if you want to
+- Pull a cable loose and let go to remove it, or drop a new one anywhere to pick what goes there
+- Several cables on one port each show their name, so you pull the one you mean
+- Switch an effect off, rename it, or swap it for another on the same cables
+- The wheel turns knobs, steps through lists and tables, and tries the next preset
 - Tidy lays out a tangled patch in one click, and every edit can be undone
 - A preset browser with search, favourites and recent sounds
 - Effects rest once they have rung out, which saves processor time
@@ -59,11 +64,11 @@ take apart.
 
 ## Coming from Serum
 
-Open a `.SerumPreset` from the browser, or drop it on the window. It becomes a normal
+Open a Serum 2 preset (`.SerumPreset`) or a Serum 1 preset (`.fxp`) from the browser, or
+drop it on the window. It becomes a normal
 Onyx patch, cables and all. Most sounds come across close to the original; some use
 parts Onyx does not have yet, such as the arpeggiator and clips. The browser says for
-each preset what is missing or approximated. Serum 1 presets (`.fxp`) have to be saved
-in Serum 2 first.
+each preset what is missing or approximated.
 
 ## Install
 
