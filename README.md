@@ -20,12 +20,12 @@ take apart.
 **Sound sources**
 - Wavetable oscillators with up to 16 unison voices, and 38 warps, two at a time: sync, bend, fold, FM, ring modulation and more
 - A wavetable editor: draw waves, set harmonics one by one, or load audio
-- A sampler for WAV, AIFF, FLAC and SFZ, which also plays samples as grains
+- A sampler for WAV, AIFF, FLAC and SFZ, which also plays samples as grains, or from their spectrum: stretched, frozen or smeared at any pitch
 - White, pink and brown noise, and a Geiger counter
 
 **Shaping**
 - 75 filter modes: clean, warm, ladder, acid, diode, combs, flangers, phasers and morphs between types
-- Envelopes with curves you bend, and LFOs you draw, sync or let wander
+- Envelopes with curves you bend, and LFOs you draw, sync, let wander or take from a wavetable
 - Nearly every knob takes a cable, and so do velocity, aftertouch, the mod wheel and chance
 - 16 macros, each reaching as many knobs as you like
 
@@ -34,7 +34,8 @@ take apart.
 - Reverb, delay, and a convolver for your own impulse responses
 - Echoes, pre-delays and sweeps that follow the tempo of your song
 - Chorus, flanger, phaser, hyper, dimension and a frequency shifter
-- Splitters to treat lows, mids and highs, or middle and sides, apart
+- Splitters for up to five bands, or middle and sides, that add up exactly level again
+- Feedback: lead sound back to earlier in the patch, per note and in tune, or after a set time
 - A mixer with volume, pan, mute and solo for up to six sounds
 
 **Working with it**
@@ -44,6 +45,7 @@ take apart.
 - Several cables on one port each show their name, so you pull the one you mean
 - Switch an effect off, rename it, or swap it for another on the same cables
 - The wheel turns knobs, steps through lists and tables, and tries the next preset
+- Put any part of a patch in a module: one card you can open, name, save and use again in other patches
 - Tidy lays out a tangled patch in one click, and every edit can be undone
 - A preset browser with search, favourites and recent sounds
 - Effects rest once they have rung out, which saves processor time
