@@ -45,7 +45,7 @@ take apart.
 - A mixer with volume, pan, mute and solo for up to six sounds
 
 **Working with it**
-- 74 sounds to start from: basses, drums, leads, keys, plucks, pads and effects, and a Showcase of what the newest cards can do
+- 103 sounds to start from: basses, drums, leads, keys, plucks, pads and effects, and a Showcase of what the newest cards can do
 - Any order, any number: put two filters after the reverb if you want to
 - Pull a cable loose and let go to remove it, or drop a new one anywhere to pick what goes there
 - Several cables on one port each show their name, so you pull the one you mean
@@ -54,6 +54,7 @@ take apart.
 - Put any part of a patch in a module: one card you can open, name, save and use again in other patches
 - Tidy lays out a tangled patch in one click, and every edit can be undone
 - A preset browser with search, favourites and recent sounds
+- A saved sound brings its own wavetable along, exact to the last bit, and Onyx lets you point to a file that is missing
 - Effects rest once they have rung out, which saves processor time
 - Onyx tells you when there is a new version, and installs it if you say so
 
