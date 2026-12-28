@@ -36,10 +36,16 @@ take apart.
 - Chorus, flanger, phaser, hyper, dimension and a frequency shifter
 - Splitters for up to five bands, or middle and sides, that add up exactly level again
 - Feedback: lead sound back to earlier in the patch, per note and in tune, or after a set time
+- Resonator: a click or some noise becomes a string, bell, tube or plate, per note and in tune
+- Splitters that listen: attack and rest, loud and quiet, tone and noise, low and high keys. The parts add up exactly
+- Follower: how loud a sound is, or the note it sings, moves a knob or plays another sound
+- Chord: every note knows whether it is the lowest, the highest or the newest one
+- Chance: every note, or a whole chord, goes one of four ways, at random or in turn, also in a loop
+- Memory: a note knows what an earlier note was
 - A mixer with volume, pan, mute and solo for up to six sounds
 
 **Working with it**
-- 55 sounds to start from: basses, drums, leads, keys, plucks, pads and effects
+- 74 sounds to start from: basses, drums, leads, keys, plucks, pads and effects, and a Showcase of what the newest cards can do
 - Any order, any number: put two filters after the reverb if you want to
 - Pull a cable loose and let go to remove it, or drop a new one anywhere to pick what goes there
 - Several cables on one port each show their name, so you pull the one you mean
