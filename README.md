@@ -45,7 +45,7 @@ take apart.
 - A mixer with volume, pan, mute and solo for up to six sounds
 
 **Working with it**
-- 103 sounds to start from: basses, drums, leads, keys, plucks, pads and effects, and a Showcase of what the newest cards can do
+- 115 sounds to start from: basses, drums, leads, keys, plucks, pads and effects, twelve that search through a recording (Spectral), and a Showcase of what the newest cards can do
 - Any order, any number: put two filters after the reverb if you want to
 - Pull a cable loose and let go to remove it, or drop a new one anywhere to pick what goes there
 - Several cables on one port each show their name, so you pull the one you mean
